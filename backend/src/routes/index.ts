@@ -1,0 +1,73 @@
+import { Router } from "express";
+import { healthRouter } from "./health.routes.js";
+import { authRouter } from "./auth.routes.js";
+import { userRouter } from "./user.routes.js";
+import { analysisRouter } from "./analysis.routes.js";
+import { chatRouter } from "./chat.routes.js";
+import { profileRouter } from "./profile.routes.js";
+import { resumeRouter } from "./resume.routes.js";
+import { jobsRouter } from "./jobs.routes.js";
+import { platformsRouter } from "./platforms.routes.js";
+import { networkRouter } from "./network.routes.js";
+import { applicationRouter } from "./career/application.routes.js";
+import { privacyRouter } from "./career/privacy.routes.js";
+import { writingRouter } from "./career/writing.routes.js";
+import { interviewRouter } from "./career/interview.routes.js";
+import { roadmapRouter } from "./career/roadmap.routes.js";
+import { insightsRouter } from "./career/insights.routes.js";
+import { kitRouter } from "./career/kit.routes.js";
+import { portfolioRouter } from "./career/portfolio.routes.js";
+import { publicPortfolioRouter } from "./career/publicPortfolio.routes.js";
+import { notificationsRouter } from "./career/notifications.routes.js";
+import { communityRouter } from "./career/community.routes.js";
+import { mentorRouter } from "./career/mentor.routes.js";
+import { videoResumeRouter } from "./career/videoResume.routes.js";
+import { publicVideoRouter } from "./career/publicVideo.routes.js";
+import { documentRouter } from "./career/document.routes.js";
+import { questRouter } from "./career/quest.routes.js";
+import { personalityRouter } from "./career/personality.routes.js";
+import { scorecardRouter } from "./career/scorecard.routes.js";
+import { milestonesRouter } from "./career/milestones.routes.js";
+import { eventsRouter } from "./career/events.routes.js";
+import { positionRouter } from "./career/position.routes.js";
+import { codeRouter } from "./career/code.routes.js";
+import { codingProfilesRouter } from "./career/codingProfiles.routes.js";
+
+/** Mounts every feature router under /api. New routers are added here. */
+export const apiRouter = Router();
+
+apiRouter.use("/health", healthRouter);
+apiRouter.use("/auth", authRouter);
+apiRouter.use("/users", userRouter);
+apiRouter.use("/analyses", analysisRouter);
+apiRouter.use("/chat", chatRouter);
+apiRouter.use("/profile", profileRouter);
+apiRouter.use("/resumes", resumeRouter);
+apiRouter.use("/jobs", jobsRouter);
+apiRouter.use("/platforms", platformsRouter);
+apiRouter.use("/network", networkRouter);
+
+// Career tools (application tracker, writing tools, interview, roadmap, privacy)
+apiRouter.use("/applications", applicationRouter);
+apiRouter.use("/privacy", privacyRouter);
+apiRouter.use("/career", writingRouter);
+apiRouter.use("/interviews", interviewRouter);
+apiRouter.use("/roadmap", roadmapRouter);
+apiRouter.use("/insights", insightsRouter);
+apiRouter.use("/career/kit", kitRouter);
+apiRouter.use("/portfolio", portfolioRouter);
+apiRouter.use("/public/portfolio", publicPortfolioRouter); // no auth; own rate limit
+apiRouter.use("/notifications", notificationsRouter);
+apiRouter.use("/community", communityRouter);
+apiRouter.use("/mentors", mentorRouter);
+apiRouter.use("/video-resumes", videoResumeRouter);
+apiRouter.use("/public/video", publicVideoRouter);
+apiRouter.use("/documents", documentRouter);
+apiRouter.use("/quests", questRouter);
+apiRouter.use("/personality", personalityRouter);
+apiRouter.use("/scorecard", scorecardRouter);
+apiRouter.use("/milestones", milestonesRouter);
+apiRouter.use("/events", eventsRouter);
+apiRouter.use("/position", positionRouter);
+apiRouter.use("/code", codeRouter);
+apiRouter.use("/coding-profiles", codingProfilesRouter);

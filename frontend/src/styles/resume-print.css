@@ -1,0 +1,565 @@
+/*
+ * Resume document styles. Everything is scoped under .rdoc (the document) or .rprint (the print
+ * portal), so nothing leaks into the app. The document is a printed page, not app UI: it uses its own
+ * colours (ink on white, plus the resume's accent) in light and dark mode alike.
+ *
+ * Template variants are data attributes set by components/resume/ResumeDocument.tsx:
+ *   data-layout   single | sidebar | split-header
+ *   data-header   left | center | split | band | rule
+ *   data-heading  rule | plain | accent-caps | bar | underline | boxed | mono | center
+ *   data-skills   inline | chips | columns
+ *   data-dates    right | left | below
+ */
+
+.rdoc {
+  --r-ink: #1a1a1f;
+  --r-muted: #4b4f58;
+  --r-faint: #6b7280;
+  --r-line: #d7dae0;
+  --r-tint: color-mix(in srgb, var(--r-accent) 8%, white);
+  --r-tint-strong: color-mix(in srgb, var(--r-accent) 14%, white);
+  --r-u: calc(10px * var(--r-gap));
+
+  box-sizing: border-box;
+  width: var(--r-page-w);
+  min-height: var(--r-page-h);
+  padding: calc(var(--r-pad) * 0.9) var(--r-pad);
+  background: #fff;
+  color: var(--r-ink);
+  font-family: var(--r-font);
+  font-size: var(--r-body);
+  line-height: var(--r-lh);
+  text-align: left;
+  overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.rdoc *,
+.rdoc *::before,
+.rdoc *::after {
+  box-sizing: border-box;
+}
+.rdoc p,
+.rdoc ul,
+.rdoc dl,
+.rdoc dd,
+.rdoc h1,
+.rdoc h2 {
+  margin: 0;
+  padding: 0;
+}
+.rdoc a {
+  color: inherit;
+  text-decoration: none;
+}
+.rdoc .rdoc-strong {
+  font-weight: 650;
+  color: var(--r-ink);
+}
+.rdoc .rdoc-muted,
+.rdoc .rdoc-sub {
+  color: var(--r-muted);
+}
+
+/* ─── Header ──────────────────────────────────────────────────────────────── */
+
+.rdoc-header {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--r-u) * 1.8);
+  margin-bottom: calc(var(--r-u) * 1.6);
+}
+.rdoc-id {
+  min-width: 0;
+  flex: 1;
+}
+.rdoc-name {
+  font-size: var(--r-name);
+  font-weight: var(--r-name-weight);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--r-ink);
+}
+.rdoc[data-name-case="upper"] .rdoc-name {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.rdoc-headline {
+  margin-top: 0.3em !important;
+  font-size: var(--r-headline);
+  font-weight: 500;
+  color: var(--r-accent);
+}
+.rdoc-contact {
+  margin-top: 0.55em !important;
+  font-size: var(--r-small);
+  color: var(--r-muted);
+}
+.rdoc-sep {
+  color: var(--r-line);
+  margin: 0 0.15em;
+}
+.rdoc-contact-list {
+  list-style: none;
+  font-size: var(--r-small);
+  color: var(--r-muted);
+  text-align: right;
+  line-height: 1.55;
+}
+.rdoc-photo {
+  width: 92px;
+  height: 92px;
+  flex: none;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.rdoc-photo[data-shape="circle"] {
+  border-radius: 9999px;
+}
+
+.rdoc[data-header="center"] .rdoc-header {
+  flex-direction: column;
+  text-align: center;
+  gap: calc(var(--r-u) * 1);
+}
+.rdoc[data-header="center"] .rdoc-id {
+  width: 100%;
+}
+.rdoc[data-header="left"] .rdoc-header {
+  flex-direction: row-reverse;
+}
+.rdoc[data-header="rule"] .rdoc-header {
+  flex-direction: row-reverse;
+  padding-bottom: calc(var(--r-u) * 1.2);
+  border-bottom: 4px solid var(--r-accent);
+}
+.rdoc[data-header="split"] .rdoc-header {
+  padding-bottom: calc(var(--r-u) * 1.2);
+  border-bottom: 1px solid var(--r-line);
+}
+.rdoc[data-header="split"] .rdoc-name {
+  color: var(--r-accent);
+}
+.rdoc[data-header="split"] .rdoc-headline {
+  color: var(--r-ink);
+}
+.rdoc[data-header="band"] .rdoc-header {
+  margin: calc(var(--r-pad) * -0.9) calc(var(--r-pad) * -1) calc(var(--r-u) * 1.8);
+  padding: calc(var(--r-pad) * 0.7) var(--r-pad);
+  background: var(--r-accent);
+  color: #fff;
+}
+.rdoc[data-header="band"] .rdoc-name,
+.rdoc[data-header="band"] .rdoc-headline,
+.rdoc[data-header="band"] .rdoc-contact {
+  color: #fff;
+}
+.rdoc[data-header="band"] .rdoc-contact,
+.rdoc[data-header="band"] .rdoc-headline {
+  opacity: 0.92;
+}
+.rdoc[data-header="band"] .rdoc-sep {
+  color: rgb(255 255 255 / 0.55);
+}
+.rdoc[data-header="band"] .rdoc-photo {
+  border: 3px solid rgb(255 255 255 / 0.85);
+}
+
+/* ─── Section headings ───────────────────────────────────────────────────── */
+
+.rdoc-section {
+  margin-top: calc(var(--r-u) * 1.5);
+}
+.rdoc-body > .rdoc-section:first-child,
+.rdoc-main > .rdoc-header + .rdoc-section {
+  margin-top: 0;
+}
+.rdoc-h {
+  font-size: var(--r-heading);
+  font-weight: 700;
+  letter-spacing: var(--r-tracking);
+  text-transform: uppercase;
+  color: var(--r-ink);
+  margin-bottom: calc(var(--r-u) * 0.7) !important;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+.rdoc[data-heading="rule"] .rdoc-h {
+  padding-bottom: 0.25em;
+  border-bottom: 1.5px solid var(--r-accent);
+}
+.rdoc[data-heading="plain"] .rdoc-h {
+  font-weight: 600;
+  color: var(--r-faint);
+}
+.rdoc[data-heading="accent-caps"] .rdoc-h {
+  color: var(--r-accent);
+}
+.rdoc[data-heading="bar"] .rdoc-h {
+  padding-left: 0.6em;
+  border-left: 4px solid var(--r-accent);
+  line-height: 1.15;
+}
+.rdoc[data-heading="underline"] .rdoc-h {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: calc(var(--r-heading) * 1.18);
+  color: var(--r-ink);
+}
+.rdoc[data-heading="underline"] .rdoc-h span {
+  display: inline-block;
+  padding-bottom: 0.18em;
+  border-bottom: 3px solid var(--r-accent);
+}
+.rdoc[data-heading="boxed"] .rdoc-h {
+  padding: 0.3em 0.6em;
+  background: var(--r-tint-strong);
+  color: var(--r-accent);
+  border-radius: 4px;
+}
+.rdoc[data-heading="mono"] .rdoc-h {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  text-transform: lowercase;
+  color: var(--r-accent);
+  padding-bottom: 0.2em;
+  border-bottom: 1px dashed var(--r-line);
+}
+.rdoc[data-heading="mono"] .rdoc-h span::before {
+  content: "## ";
+  opacity: 0.6;
+}
+.rdoc[data-heading="center"] .rdoc-h {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  font-weight: 600;
+  color: var(--r-accent);
+}
+.rdoc[data-heading="center"] .rdoc-h::before,
+.rdoc[data-heading="center"] .rdoc-h::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--r-line);
+}
+
+/* ─── Content ────────────────────────────────────────────────────────────── */
+
+.rdoc-summary,
+.rdoc-desc {
+  white-space: pre-line;
+}
+.rdoc-summary + .rdoc-summary {
+  margin-top: 0.4em !important;
+}
+.rdoc-entries {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--r-u) * 0.95);
+}
+.rdoc-entry {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.rdoc-entry-date {
+  display: none;
+}
+.rdoc-entry-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1em;
+}
+.rdoc-entry-title {
+  min-width: 0;
+}
+.rdoc-date {
+  flex: none;
+  font-size: var(--r-small);
+  color: var(--r-muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.rdoc-meta,
+.rdoc-tags {
+  font-size: var(--r-small);
+  color: var(--r-muted);
+}
+.rdoc-meta a {
+  color: var(--r-accent);
+}
+.rdoc-desc {
+  margin-top: 0.2em !important;
+}
+.rdoc-bullets {
+  margin-top: 0.25em !important;
+  padding-left: 1.15em !important;
+  list-style: disc;
+}
+.rdoc-bullets li {
+  padding-left: 0.15em;
+  margin-top: calc(var(--r-u) * 0.18);
+}
+.rdoc-bullets li::marker {
+  color: var(--r-accent);
+}
+
+/* Dates under the title */
+.rdoc[data-dates="below"] .rdoc-entry-head {
+  flex-direction: column;
+  gap: 0;
+}
+/* Dates in a left gutter (timeline / CV) */
+.rdoc[data-dates="left"] .rdoc-entry {
+  display: grid;
+  grid-template-columns: 7.2em 1fr;
+  column-gap: 1em;
+}
+.rdoc[data-dates="left"] .rdoc-entry-date {
+  display: block;
+  font-size: var(--r-small);
+  color: var(--r-accent);
+  font-weight: 600;
+  padding-top: 0.1em;
+}
+.rdoc[data-dates="left"] .rdoc-entry-head .rdoc-date {
+  display: none;
+}
+
+.rdoc-langs {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25em 1.4em;
+}
+
+/* Skills */
+.rdoc-skills-inline p + p {
+  margin-top: 0.2em !important;
+}
+.rdoc-skill-label {
+  font-size: var(--r-small);
+  font-weight: 650;
+  color: var(--r-muted);
+  margin-bottom: 0.3em !important;
+}
+.rdoc-skills-chips {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--r-u) * 0.7);
+}
+.rdoc-skills-chips ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35em;
+}
+.rdoc-skills-chips li {
+  padding: 0.12em 0.6em;
+  border-radius: 999px;
+  background: var(--r-tint-strong);
+  color: color-mix(in srgb, var(--r-accent) 75%, black);
+  font-size: var(--r-small);
+  font-weight: 550;
+}
+.rdoc-skills-columns {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--r-u) * 0.6);
+}
+.rdoc-skills-columns ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.15em 1em;
+}
+.rdoc-skills-columns li::before {
+  content: "▪";
+  color: var(--r-accent);
+  margin-right: 0.45em;
+}
+
+/* ─── Sidebar layout ─────────────────────────────────────────────────────── */
+
+.rdoc[data-layout="sidebar"] {
+  padding: 0;
+  display: flex;
+}
+.rdoc-cols {
+  display: flex;
+  flex: 1;
+  min-height: inherit;
+}
+.rdoc[data-side="right"] .rdoc-cols {
+  flex-direction: row-reverse;
+}
+.rdoc-side {
+  width: 33%;
+  flex: none;
+  padding: calc(var(--r-pad) * 0.9) calc(var(--r-pad) * 0.6);
+  background: var(--r-tint);
+  font-size: var(--r-small);
+}
+.rdoc-main {
+  flex: 1;
+  min-width: 0;
+  padding: calc(var(--r-pad) * 0.9) calc(var(--r-pad) * 0.8);
+}
+.rdoc[data-layout="sidebar"] .rdoc-header {
+  display: block;
+}
+.rdoc-side-photo {
+  display: flex;
+  justify-content: center;
+  margin-bottom: calc(var(--r-u) * 1.6);
+}
+.rdoc-side-photo .rdoc-photo {
+  width: 120px;
+  height: 120px;
+}
+.rdoc-side .rdoc-section:first-child,
+.rdoc-side .rdoc-side-photo + .rdoc-section {
+  margin-top: 0;
+}
+.rdoc-side dl div + div {
+  margin-top: 0.45em;
+}
+.rdoc-side dt {
+  font-weight: 650;
+  font-size: 0.85em;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--r-faint);
+}
+.rdoc-side dd {
+  color: var(--r-ink);
+}
+.rdoc-side .rdoc-h {
+  font-size: calc(var(--r-heading) * 0.92);
+}
+.rdoc-side .rdoc-langs {
+  flex-direction: column;
+}
+.rdoc-side .rdoc-entry-head {
+  flex-direction: column;
+  gap: 0;
+}
+.rdoc-side .rdoc-skills-chips li {
+  background: #fff;
+}
+.rdoc[data-tone="solid"] .rdoc-side {
+  background: var(--r-accent);
+  color: #fff;
+}
+.rdoc[data-tone="solid"] .rdoc-side :is(.rdoc-h, dt, dd, .rdoc-strong, .rdoc-sub, .rdoc-muted, .rdoc-date, .rdoc-meta, .rdoc-skill-label) {
+  color: #fff;
+}
+.rdoc[data-tone="solid"] .rdoc-side :is(dt, .rdoc-sub, .rdoc-date, .rdoc-meta, .rdoc-skill-label) {
+  opacity: 0.85;
+}
+.rdoc[data-tone="solid"] .rdoc-side .rdoc-h {
+  border-color: rgb(255 255 255 / 0.7);
+}
+.rdoc[data-tone="solid"] .rdoc-side .rdoc-skills-chips li {
+  background: rgb(255 255 255 / 0.18);
+  color: #fff;
+}
+.rdoc[data-tone="solid"] .rdoc-side .rdoc-photo {
+  border: 3px solid rgb(255 255 255 / 0.85);
+}
+
+/* ─── Preview helpers (screen only) ──────────────────────────────────────── */
+
+.rpreview-page-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  border-top: 2px dashed rgb(220 38 38 / 0.55);
+  pointer-events: none;
+}
+.rpreview-page-line[data-kind="break"] {
+  border-top-color: rgb(100 116 139 / 0.45);
+}
+.rpreview-page-line span {
+  position: absolute;
+  right: 8px;
+  top: 2px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font: 600 11px/1.4 ui-sans-serif, system-ui, sans-serif;
+  background: rgb(255 255 255 / 0.9);
+  color: #475569;
+}
+
+/* ─── Print ──────────────────────────────────────────────────────────────── */
+
+/* The print portal holds a full-size copy of the document; hidden on screen. */
+.rprint {
+  display: none;
+}
+
+@page resume-a4-one {
+  size: A4;
+  margin: 0;
+}
+@page resume-a4-multi {
+  size: A4;
+  margin: 12mm 0;
+}
+@page resume-letter-one {
+  size: letter;
+  margin: 0;
+}
+@page resume-letter-multi {
+  size: letter;
+  margin: 0.5in 0;
+}
+
+@media print {
+  html,
+  body {
+    background: #fff !important;
+  }
+  /* Only the resume is printed: every other child of <body> (the app, toasts) is hidden. */
+  body:has(> .rprint) > :not(.rprint) {
+    display: none !important;
+  }
+  .rprint {
+    display: block;
+  }
+  .rprint .rdoc {
+    width: 100%;
+    min-height: 0;
+    box-shadow: none;
+  }
+  .rprint .rdoc[data-paper="a4"][data-page-mode="one"] {
+    page: resume-a4-one;
+    min-height: 297mm;
+  }
+  .rprint .rdoc[data-paper="a4"][data-page-mode="multi"] {
+    page: resume-a4-multi;
+  }
+  .rprint .rdoc[data-paper="letter"][data-page-mode="one"] {
+    page: resume-letter-one;
+    min-height: 11in;
+  }
+  .rprint .rdoc[data-paper="letter"][data-page-mode="multi"] {
+    page: resume-letter-multi;
+  }
+  /* Multi-page: the @page margin provides top/bottom space on every page. */
+  .rprint .rdoc[data-page-mode="multi"],
+  .rprint .rdoc[data-page-mode="multi"] :is(.rdoc-side, .rdoc-main) {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+  .rprint .rdoc[data-page-mode="multi"][data-header="band"] .rdoc-header {
+    margin-top: 0;
+  }
+  .rprint .rdoc a {
+    color: inherit;
+  }
+  .rdoc-section > .rdoc-h + * {
+    break-before: avoid;
+  }
+}

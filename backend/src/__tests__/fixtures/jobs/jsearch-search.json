@@ -1,0 +1,95 @@
+{
+  "_comment": "HAND-BUILT from the provider's documented response format (no API key was available, so this is NOT a recorded live response). Trimmed to the fields the adapter reads, plus one deliberately invalid item. Source: JSearch /search docs on RapidAPI (OpenWeb Ninja).",
+  "status": "OK",
+  "request_id": "fixture-0001",
+  "parameters": {
+    "query": "software developer in India",
+    "page": 1,
+    "num_pages": 1,
+    "country": "in",
+    "date_posted": "week"
+  },
+  "data": [
+    {
+      "job_id": "aB3xYz_full-stack-1==",
+      "job_title": "Full Stack Developer (React &amp; Node.js)",
+      "employer_name": "Acme Software Pvt Ltd",
+      "employer_logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:acme-logo",
+      "employer_website": "https://www.acme-software.example",
+      "job_publisher": "LinkedIn",
+      "job_employment_type": "FULLTIME",
+      "job_employment_types": [
+        "FULLTIME"
+      ],
+      "job_apply_link": "https://in.linkedin.com/jobs/view/full-stack-developer-at-acme-1234567890",
+      "job_apply_is_direct": false,
+      "apply_options": [
+        {
+          "publisher": "LinkedIn",
+          "apply_link": "https://in.linkedin.com/jobs/view/full-stack-developer-at-acme-1234567890",
+          "is_direct": false
+        },
+        {
+          "publisher": "Acme Careers",
+          "apply_link": "https://careers.acme-software.example/jobs/42",
+          "is_direct": true
+        },
+        {
+          "publisher": "Broken",
+          "apply_link": "not-a-url"
+        }
+      ],
+      "job_description": "<p>We are hiring a Full Stack Developer.</p><ul><li>3+ years of experience with React and Node.js</li><li>MongoDB, TypeScript</li></ul>",
+      "job_is_remote": false,
+      "job_posted_at_timestamp": 1765700000,
+      "job_posted_at_datetime_utc": "2026-12-14T08:30:00.000Z",
+      "job_location": "Bengaluru, Karnataka, India",
+      "job_city": "Bengaluru",
+      "job_state": "Karnataka",
+      "job_country": "IN",
+      "job_google_link": "https://www.google.com/search?q=jobs&ibp=htl;jobs#htidocid=aB3xYz_full-stack-1%3D%3D",
+      "job_min_salary": 80000,
+      "job_max_salary": 120000,
+      "job_salary_currency": "INR",
+      "job_salary_period": "MONTH",
+      "job_offer_expiration_datetime_utc": "2027-01-15T00:00:00.000Z"
+    },
+    {
+      "job_id": "cD4wVu_react-remote-2==",
+      "job_title": "React Developer",
+      "employer_name": "Globex Digital",
+      "employer_logo": null,
+      "employer_website": null,
+      "job_publisher": "Naukri.com",
+      "job_employment_type": "CONTRACTOR",
+      "job_employment_types": [
+        "CONTRACTOR"
+      ],
+      "job_apply_link": "https://www.naukri.com/job-listings-react-developer-globex-987654",
+      "apply_options": [
+        {
+          "publisher": "Naukri.com",
+          "apply_link": "https://www.naukri.com/job-listings-react-developer-globex-987654",
+          "is_direct": false
+        }
+      ],
+      "job_description": "Build UIs in React and TypeScript.\nRemote within India.",
+      "job_is_remote": true,
+      "job_posted_at_timestamp": 1765800000,
+      "job_posted_at_datetime_utc": null,
+      "job_location": "India",
+      "job_city": null,
+      "job_state": null,
+      "job_country": "IN",
+      "job_min_salary": null,
+      "job_max_salary": null,
+      "job_salary_period": null
+    },
+    {
+      "job_id": "eF5_invalid-3==",
+      "job_title": "Backend Engineer",
+      "employer_name": "Initech",
+      "job_apply_link": "javascript:alert(1)"
+    }
+  ]
+}

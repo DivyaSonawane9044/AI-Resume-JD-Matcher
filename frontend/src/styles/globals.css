@@ -1,0 +1,289 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource/poppins/400.css";
+@import "@fontsource/poppins/500.css";
+@import "@fontsource/poppins/600.css";
+@import "@fontsource/poppins/700.css";
+
+/*
+ * ─── Design tokens ────────────────────────────────────────────────────────────
+ * The ONLY place colours are defined. Components use Tailwind utilities that map
+ * to these variables (bg-surface, text-fg-muted, bg-accent…), so the dark theme
+ * is just a different set of values below. All text pairs are checked ≥ 4.5:1.
+ *
+ * Blue theme. --brand (#2F80ED) is decorative only (rings, charts, illustration, focus).
+ * --accent is the darker fill used behind text, so white labels stay ≥ 4.5:1.
+ */
+:root {
+  /* Light grey-blue page with white cards and a pale blue secondary surface. */
+  --bg: #f3f6fb;
+  --surface: #ffffff;
+  --surface-2: #eef3fa;
+  --border: #e2e8f1;
+  --border-strong: #c5d0df;
+
+  --fg: #0f1b2d;
+  --fg-muted: #46536a;
+  --fg-subtle: #56637a;
+
+  --brand: #2f80ed;
+  --accent: #1b66cc;
+  --accent-hover: #1656ad;
+  --accent-fg: #ffffff;
+  --accent-soft: #e7f0fc;
+  --accent-text: #1659b8;
+
+  --success: #047857;
+  --success-soft: #e9f9f1;
+  --warning: #a74b06;
+  --warning-soft: #fff7e6;
+  --danger: #b91c1c;
+  --danger-soft: #fdf0f0;
+
+  --ring: #2f80ed;
+  --shadow-color: 30 58 110;
+
+  /* Chart series colour, validated (≥ 3:1) against --surface in each theme. */
+  --chart-1: #2b74dc;
+
+  /* Primary blue gradient. Every stop keeps --accent-fg ≥ 4.5:1. */
+  --brand-from: #1d6fd6;
+  --brand-via: #1b63c8;
+  --brand-to: #1853b0;
+  --gradient-brand: linear-gradient(135deg, var(--brand-from) 0%, var(--brand-via) 55%, var(--brand-to) 100%);
+  /* End stop of gradient TEXT (starts at --accent-text). ≥ 4.5:1 on every page background. */
+  --text-gradient-to: #1b5fc0;
+
+  /* Page wash: two subtle blue glows over --bg. */
+  --page-tint-1: #e4eefc;
+  --page-tint-2: #e6f3fa;
+  --gradient-page:
+    radial-gradient(60rem 40rem at 0% -10%, var(--page-tint-1) 0%, transparent 60%),
+    radial-gradient(50rem 36rem at 100% 0%, var(--page-tint-2) 0%, transparent 60%),
+    var(--bg);
+
+  /* Frosted glass (sidebar and topbar only). */
+  --glass: color-mix(in srgb, var(--surface) 72%, transparent);
+  --glass-border: color-mix(in srgb, var(--border) 80%, transparent);
+
+  /* Solid blue sidebar. White labels on --sidebar-bg and on --sidebar-hover are ≥ 4.5:1. */
+  --sidebar-bg: #1b62c4;
+  --sidebar-hover: #1856ad;
+  --sidebar-fg: #ffffff;
+  --sidebar-fg-muted: #e3edfb;
+  --sidebar-active-bg: #ffffff;
+  --sidebar-active-fg: #1659b8;
+  --sidebar-border: #2f74d0;
+
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0a1220;
+  --surface: #101a2c;
+  --surface-2: #162238;
+  --border: #22324c;
+  --border-strong: #34496d;
+
+  --fg: #e8eef8;
+  --fg-muted: #a7b4c9;
+  --fg-subtle: #8f9cb3;
+
+  --brand: #5ea2ff;
+  --accent: #1f63c9;
+  --accent-hover: #1a56b0;
+  --accent-fg: #ffffff;
+  --accent-soft: #13284a;
+  --accent-text: #9cc6ff;
+
+  --success: #34d399;
+  --success-soft: #0a2a22;
+  --warning: #fbbf24;
+  --warning-soft: #2a2009;
+  --danger: #f87171;
+  --danger-soft: #2d1419;
+
+  --ring: #6aa9ff;
+  --shadow-color: 0 0 0;
+
+  --chart-1: #5ea2ff;
+
+  --brand-from: #1f65cc;
+  --brand-via: #1c5cbf;
+  --brand-to: #194fa8;
+  --text-gradient-to: #7fb4ff;
+
+  --page-tint-1: #0e1f3c;
+  --page-tint-2: #0c2233;
+
+  --glass: color-mix(in srgb, var(--surface) 70%, transparent);
+
+  --sidebar-bg: #0d1a30;
+  --sidebar-hover: #16294a;
+  --sidebar-fg: #ffffff;
+  --sidebar-fg-muted: #c3d2e8;
+  --sidebar-active-bg: #1f63c9;
+  --sidebar-active-fg: #ffffff;
+  --sidebar-border: #1d2e4c;
+
+  color-scheme: dark;
+}
+
+/* Class-based dark mode, toggled on <html>. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: "Poppins", "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-brand: var(--brand);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-text: var(--accent-text);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-brand-from: var(--brand-from);
+  --color-brand-via: var(--brand-via);
+  --color-brand-to: var(--brand-to);
+  --color-sidebar: var(--sidebar-bg);
+  --color-sidebar-hover: var(--sidebar-hover);
+  --color-sidebar-fg: var(--sidebar-fg);
+  --color-sidebar-fg-muted: var(--sidebar-fg-muted);
+  --color-sidebar-active: var(--sidebar-active-bg);
+  --color-sidebar-active-fg: var(--sidebar-active-fg);
+  --color-sidebar-border: var(--sidebar-border);
+
+  --radius-card: 1rem;
+  --shadow-card: 0 1px 2px rgb(var(--shadow-color) / 0.04), 0 4px 16px -4px rgb(var(--shadow-color) / 0.08);
+  --shadow-pop: 0 12px 32px -8px rgb(var(--shadow-color) / 0.22);
+  --shadow-glow: 0 8px 24px -6px color-mix(in srgb, var(--brand) 45%, transparent);
+}
+
+/* ─── Brand utilities ─────────────────────────────────────────────────────── */
+/* Blue gradient fill. White (--accent-fg) text on it is ≥ 4.5:1 at every stop. */
+@utility bg-brand-gradient {
+  background-image: var(--gradient-brand);
+}
+/* Gradient text for large display headings (falls back to --accent-text). */
+@utility text-brand-gradient {
+  color: var(--accent-text);
+  background-image: linear-gradient(135deg, var(--accent-text), var(--text-gradient-to));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+/* Soft blue page wash. */
+@utility bg-page-gradient {
+  background: var(--gradient-page);
+}
+/* Frosted glass: used ONLY by the sidebar and the topbar. */
+@utility glass {
+  background-color: var(--glass);
+  border-color: var(--glass-border);
+  -webkit-backdrop-filter: saturate(160%) blur(16px);
+  backdrop-filter: saturate(160%) blur(16px);
+}
+
+/*
+ * Subtle animated gradient behind the app: two blurred blue glows drifting slowly.
+ * Fixed, behind everything, pointer-transparent. prefers-reduced-motion stops it entirely.
+ */
+@utility bg-animated-gradient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background: var(--bg);
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    width: 70vmax;
+    height: 70vmax;
+    border-radius: 9999px;
+    filter: blur(80px);
+    opacity: 0.85;
+    will-change: transform;
+  }
+  &::before {
+    top: -30vmax;
+    left: -20vmax;
+    background: radial-gradient(closest-side, var(--page-tint-1), transparent);
+    animation: rm-drift-a 24s ease-in-out infinite alternate;
+  }
+  &::after {
+    top: -25vmax;
+    right: -25vmax;
+    background: radial-gradient(closest-side, var(--page-tint-2), transparent);
+    animation: rm-drift-b 30s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes rm-drift-a {
+  to {
+    transform: translate3d(12vmax, 8vmax, 0) scale(1.1);
+  }
+}
+@keyframes rm-drift-b {
+  to {
+    transform: translate3d(-10vmax, 12vmax, 0) scale(0.95);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-animated-gradient::before,
+  .bg-animated-gradient::after {
+    animation: none !important;
+  }
+}
+
+@layer base {
+  html {
+    @apply bg-bg text-fg antialiased;
+    background: var(--gradient-page) fixed;
+        -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply min-h-dvh font-sans;
+  }
+  /* Visible, consistent keyboard focus everywhere. */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--brand) 25%, transparent);
+  }
+}
+
+/* Theme switch: fade colours briefly instead of a hard flash. */
+html.theme-transition,
+html.theme-transition * {
+  transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

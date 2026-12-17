@@ -1,0 +1,75 @@
+{
+  "_comment": "HAND-BUILT from the provider's documented response format (no API key was available, so this is NOT a recorded live response). Trimmed to the fields the adapter reads, plus one deliberately invalid item. Source: SerpApi Google Jobs API docs (engine=google_jobs).",
+  "search_metadata": {
+    "id": "fixture",
+    "status": "Success"
+  },
+  "search_parameters": {
+    "engine": "google_jobs",
+    "q": "software developer",
+    "location_used": "India"
+  },
+  "jobs_results": [
+    {
+      "title": "Software Developer",
+      "company_name": "Initrode Technologies",
+      "location": "Pune, Maharashtra, India",
+      "via": "LinkedIn",
+      "share_link": "https://www.google.com/search?ibp=htl;jobs&q=software+developer#htidocid=htid-pune-1",
+      "thumbnail": "https://serpapi.com/searches/fixture/images/initrode.jpeg",
+      "extensions": [
+        "3 days ago",
+        "Full-time",
+        "₹50K–₹70K a month"
+      ],
+      "detected_extensions": {
+        "posted_at": "3 days ago",
+        "schedule_type": "Full-time",
+        "salary": "₹50K–₹70K a month"
+      },
+      "description": "Initrode is looking for a Software Developer with 2-4 years of experience in Java and Spring Boot.",
+      "apply_options": [
+        {
+          "title": "LinkedIn",
+          "link": "https://in.linkedin.com/jobs/view/software-developer-at-initrode-555"
+        },
+        {
+          "title": "Indeed",
+          "link": "https://in.indeed.com/viewjob?jk=abc"
+        }
+      ],
+      "job_id": "eyJqb2JfdGl0bGUiOiAiU29mdHdhcmUgRGV2ZWxvcGVyIiwgImNvbXBhbnlfbmFtZSI6ICJJbml0cm9kZSBUZWNobm9sb2dpZXMiLCAiYWRkcmVzc19jaXR5IjogIlB1bmUsIE1haGFyYXNodHJhLCBJbmRpYSIsICJodGlkb2NpZCI6ICJodGlkLXB1bmUtMSIsICJobCI6ICJlbiJ9"
+    },
+    {
+      "title": "Full Stack Engineer",
+      "company_name": "Hooli",
+      "location": "Anywhere",
+      "via": "via Wellfound",
+      "share_link": "https://www.google.com/search?ibp=htl;jobs&q=full+stack#htidocid=htid-remote-2",
+      "extensions": [
+        "30+ days ago",
+        "Work from home",
+        "Contractor"
+      ],
+      "detected_extensions": {
+        "posted_at": "30+ days ago",
+        "schedule_type": "Contractor",
+        "work_from_home": true,
+        "salary": "₹4L–₹6L a year"
+      },
+      "description": "Remote contract role building with React and Node.js.",
+      "job_id": "not-base64-json-id"
+    },
+    {
+      "company_name": "Missing Title Ltd",
+      "location": "Chennai, India",
+      "job_id": "broken",
+      "apply_options": [
+        {
+          "title": "Foundit",
+          "link": "https://www.foundit.in/job/1"
+        }
+      ]
+    }
+  ]
+}

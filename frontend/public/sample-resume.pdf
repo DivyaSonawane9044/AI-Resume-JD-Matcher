@@ -1,0 +1,64 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 1515 >>
+stream
+BT
+/F1 10 Tf
+13 TL
+40 800 Td
+(Aarav Mehta) Tj T*
+(Full Stack Developer | Pune, India | aarav.mehta@example.com | github.com/aaravm) Tj T*
+() Tj T*
+(SUMMARY) Tj T*
+(Full stack developer with 3 years of experience building web applications with React, TypeScript and Node.js.) Tj T*
+() Tj T*
+(EXPERIENCE) Tj T*
+(Software Engineer, BrightCart \(E-commerce\) - 2023 to present) Tj T*
+(- Built a React and TypeScript checkout flow used by 40,000 monthly customers) Tj T*
+(- Developed REST APIs in Node.js and Express for orders and payments) Tj T*
+(- Worked on MongoDB schema design and query optimisation for the product catalogue) Tj T*
+(- Responsible for code reviews and mentoring two junior developers) Tj T*
+(- Set up CI/CD with GitHub Actions, cutting release time from 2 hours to 20 minutes) Tj T*
+() Tj T*
+(Junior Developer, PixelLabs - 2021 to 2023) Tj T*
+(- Created responsive landing pages with HTML, CSS and JavaScript) Tj T*
+(- Worked on a dashboard in React with charts for marketing analytics) Tj T*
+(- Helped migrate the team's codebase from JavaScript to TypeScript) Tj T*
+() Tj T*
+(PROJECTS) Tj T*
+(- TaskFlow: a Kanban board with React, Node.js, MongoDB and WebSockets for live updates) Tj T*
+(- Portfolio site built with Next.js and Tailwind CSS, Lighthouse score 98) Tj T*
+() Tj T*
+(SKILLS) Tj T*
+(JavaScript, TypeScript, React, Node.js, Express, MongoDB, HTML, CSS, Tailwind CSS, Git, REST APIs, Jest) Tj T*
+() Tj T*
+(EDUCATION) Tj T*
+(B.E. Computer Engineering, University of Pune, 2021) Tj T*
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000001808 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1878
+%%EOF

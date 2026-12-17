@@ -1,0 +1,7 @@
+{
+  "_comment": "HAND-BUILT from SerpApi documentation: the body SerpApi returns (HTTP 200) when Google has no results.",
+  "search_metadata": {
+    "status": "Success"
+  },
+  "error": "Google hasn't returned any results for this query."
+}

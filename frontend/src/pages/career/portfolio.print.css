@@ -1,0 +1,43 @@
+/*
+ * Print stylesheet for the public portfolio (/p/:slug). Prints in the light colour scheme with the
+ * browser's system colours (no hard-coded colours), drops the page background, shadows and
+ * screen-only controls, and keeps each card on one page where possible.
+ */
+@media print {
+  @page {
+    margin: 14mm 12mm;
+  }
+
+  html:has(.public-portfolio),
+  body:has(.public-portfolio) {
+    background: Canvas !important;
+  }
+
+  body:has(.public-portfolio) .bg-animated-gradient {
+    display: none !important;
+  }
+
+  .public-portfolio {
+    color-scheme: light;
+    font-size: 10.5pt;
+  }
+
+  .public-portfolio,
+  .public-portfolio * {
+    color: CanvasText !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border-color: GrayText !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+
+  .public-portfolio .portfolio-card {
+    break-inside: avoid;
+    border-width: 0 0 1px !important;
+    border-radius: 0 !important;
+  }
+
+  .public-portfolio a {
+    text-decoration: underline;
+  }
+}
